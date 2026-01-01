@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VB Fashion - Premium Clothing</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f8f9fa; color: #222; }
+        header { position: sticky; top: 0; background: white; box-shadow: 0 4px 20px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; padding: 1rem 3rem; z-index: 1000; }
+        .logo { font-size: 2.5rem; font-weight: 900; background: linear-gradient(135deg, #000, #333); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-family: 'Georgia', serif; }
+        nav ul { display: flex; list-style: none; gap: 2.5rem; }
+        nav a { color: #444; text-decoration: none; font-weight: 600; transition: all 0.3s; }
+        nav a:hover { color: #e91e63; transform: translateY(-2px); }
+        .hero { height: 80vh; background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1521334884684-d80222895322?auto=format&fit=crop&w=1920&q=80') center/cover; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; text-align: center; padding: 0 2rem; }
+        .hero h1 { font-size: 4rem; margin-bottom: 1rem; font-weight: 900; }
+        .hero p { font-size: 1.8rem; margin-bottom: 2rem; }
+        .cta-btn { background: #e91e63; color: white; padding: 1rem 2.5rem; border: none; border-radius: 50px; font-size: 1.2rem; font-weight: 700; cursor: pointer; transition: all 0.3s; box-shadow: 0 8px 25px rgba(233,30,99,0.4); }
+        .cta-btn:hover { transform: scale(1.05); box-shadow: 0 12px 35px rgba(233,30,99,0.6); }
+        .products { max-width: 1400px; margin: 4rem auto; padding: 0 2rem; }
+        .products h2 { font-size: 3rem; text-align: center; margin-bottom: 3rem; color: #333; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+        .product-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.1); transition: all 0.4s ease; }
+        .product-card:hover { transform: translateY(-15px); box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
+        .product-img { width: 100%; height: 350px; object-fit: cover; transition: transform 0.4s; }
+        .product-card:hover .product-img { transform: scale(1.1); }
+        .product-info { padding: 1.5rem; }
+        .product-info h3 { font-size: 1.4rem; margin-bottom: 0.5rem; color: #222; }
+        .product-info .price { font-size: 1.5rem; font-weight: 900; color: #e91e63; }
+        .quick-access { position: fixed; bottom: 2rem; right: 2rem; display: flex; flex-direction: column; gap: 1rem; z-index: 1001; }
+        .quick-btn { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #e91e63, #f06292); color: white; border: none; font-size: 1.5rem; font-weight: bold; cursor: pointer; box-shadow: 0 8px 25px rgba(233,30,99,0.4); transition: all 0.3s; }
+        .quick-btn:hover { transform: scale(1.1); box-shadow: 0 12px 35px rgba(233,30,99,0.6); }
+        .cart-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; }
+        .cart-content { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 2rem; border-radius: 20px; max-width: 500px; width: 90%; }
+        footer { background: #222; color: white; text-align: center; padding: 2rem; margin-top: 5rem; }
+        @media (max-width: 768px) { .hero h1 { font-size: 2.5rem; } nav ul { gap: 1rem; } .logo { font-size: 2rem; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">VB</div>
+        <nav>
+            <ul>
+                <li><a href="#men">Men</a></li>
+                <li><a href="#women">Women</a></li>
+                <li><a href="#kids">Kids</a></li>
+                <li><a href="#" onclick="openCart()">Cart (3)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>VB Fashion</h1>
+        <p>Premium Clothing for the Modern Elite</p>
+        <button class="cta-btn" onclick="scrollToProducts()">Shop Now</button>
+    </section>
+
+    <section class="products">
+        <h2>New Arrivals</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1520975916185-339c916bfe46?auto=format&fit=crop&w=600&q=80" alt="Jacket" class="product-img">
+                <div class="product-info">
+                    <h3>VB Leather Jacket</h3>
+                    <div class="price">$129</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=600&q=80" alt="Shirt" class="product-img">
+                <div class="product-info">
+                    <h3>VB Silk Shirt</h3>
+                    <div class="price">$79</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Dress" class="product-img">
+                <div class="product-info">
+                    <h3>VB Evening Dress</h3>
+                    <div class="price">$199</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=600&q=80" alt="Sneakers" class="product-img">
+                <div class="product-info">
+                    <h3>VB Premium Sneakers</h3>
+                    <div class="price">$159</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="quick-access">
+        <button class="quick-btn" title="Style Assistant">S</button>
+        <button class="quick-btn" title="VB Minis">M</button>
+    </div>
+
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-content">
+            <h2>Your Cart</h2>
+            <p>3 items - $407</p>
+            <button onclick="closeCart()" style="background:#e91e63;color:white;padding:1rem;border:none;border-radius:10px;cursor:pointer;">Checkout</button>
+        </div>
+    </div>
+
+    <footer>&copy; 2025 VB Fashion. Premium Style Redefined.</footer>
+
+    <script>
+        function scrollToProducts() { document.querySelector('.products').scrollIntoView({behavior:'smooth'}); }
+        function openCart() { document.getElementById('cartModal').style.display='block'; }
+        function closeCart() { document.getElementById('cartModal').style.display='none'; }
+        window.onclick = function(e) { if(e.target.classList.contains('cart-modal')) closeCart(); }
+    </script>
+</body>
+</html>
